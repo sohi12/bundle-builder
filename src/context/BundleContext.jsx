@@ -6,6 +6,7 @@ const BundleContext = createContext();
 export const BundleProvider = ({ children }) => {
   const [selectedItems, setSelectedItems] = useState({});
 
+  // إضافة أو زيادة الكمية
   const addToBundle = (product) => {
     setSelectedItems((prev) => {
       const current = prev[product.id];

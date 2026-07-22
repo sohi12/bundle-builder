@@ -1,11 +1,12 @@
 import logo from "../../assets/logo.png";
 
 export default function CartFooter({
-  subtotal,
-  totalSavings,
-  originalTotal,
+  subtotal = 0,
+  totalSavings = 0,
   hasItems,
 }) {
+  const originalTotal = subtotal + totalSavings;
+
   return (
     <div className="pt-2 border-t border-gray-200/60">
       <div className="flex justify-between items-end mb-3">

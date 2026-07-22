@@ -3,12 +3,14 @@ import { useBundle } from "../context/BundleContext";
 export default function ProductCard({ product }) {
   const { addToBundle, decreaseQuantity, selectedItems } = useBundle();
 
+  // الحصول على بيانات المنتج المختار وكميته من الـ Context
   const selectedItem = selectedItems[product.id];
   const quantity = selectedItem ? selectedItem.quantity : 0;
 
   return (
     <div className="border border-gray-200 rounded-2xl p-4 bg-white shadow-2xs hover:shadow-md transition flex flex-col justify-between">
       <div>
+        {/* الصورة والخصم */}
         <div className="relative mb-3 h-36 bg-gray-50 rounded-xl overflow-hidden flex items-center justify-center p-2">
           {product.discount && (
             <span className="absolute top-2 left-2 z-10 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
@@ -22,6 +24,7 @@ export default function ProductCard({ product }) {
           />
         </div>
 
+        {/* العنوان والوصف */}
         <h3 className="font-bold text-gray-900 text-sm mb-1">
           {product.title}
         </h3>
@@ -33,6 +36,7 @@ export default function ProductCard({ product }) {
       </div>
 
       <div>
+        {/* السعر */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-base font-extrabold text-gray-900">
             {product.isFree ? "FREE" : `$${product.price}`}
@@ -44,6 +48,7 @@ export default function ProductCard({ product }) {
           )}
         </div>
 
+        {/* أزرار الإضافة والتحكم في الكمية */}
         {quantity === 0 ? (
           <button
             onClick={() => addToBundle(product)}
